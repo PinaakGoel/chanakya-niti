@@ -1,104 +1,152 @@
-You are improving an existing Streamlit finance app.
+You are a senior Python engineer.
 
-The app is functional and UI is acceptable.
-The main problem is that the insights are still weak, generic, and not genuinely useful.
+Context:
+I already have a working Streamlit app that:
+- Uploads a CSV bank statement
+- Cleans and categorizes transactions
+- Generates summary statistics (total spend, categories, etc.)
 
-Your task is to ONLY improve the insight generation logic.
+Now I want to integrate an LLM (OpenAI API) to generate high-quality financial insights.
+
+IMPORTANT:
+- Do NOT rebuild the app
+- Extend the existing codebase
+- Focus ONLY on adding an LLM-based insight engine
 
 -------------------------------------
 GOAL
 -------------------------------------
 
-Make insights:
+Replace current rule-based insights with LLM-generated insights that are:
 - Behavioral (detect habits)
 - Specific (numbers + frequency)
-- Actionable (what user should do)
-- Minimal (max 2–3 insights)
+- Actionable (clear steps)
+- Concise (1–2 insights only)
 
 -------------------------------------
-CURRENT PROBLEM
+STEP 1: PREPARE STRUCTURED INPUT
 -------------------------------------
 
-Insights currently:
-- Sound AI-generated
-- Too generic
-- Not surprising
-- Not decision-oriented
+Create a function:
+
+def build_summary_json(df):
+
+This function should:
+- Compute total spend (excluding rent if already separated)
+- Group by category:
+    - amount
+    - number of transactions
+    - average spend
+- Extract top merchants (name + count)
+- Compute fixed vs flexible spend
+
+Return JSON like:
+
+{
+  "total_spend": int,
+  "categories": [
+    {"name": "Food", "amount": 6840, "transactions": 12, "avg": 570},
+    ...
+  ],
+  "top_merchants": [
+    {"name": "Zomato", "count": 6}
+  ],
+  "fixed_vs_flexible": {
+    "fixed": 12600,
+    "flexible": 29129
+  }
+}
 
 -------------------------------------
-REQUIRED IMPROVEMENTS
+STEP 2: LLM INTEGRATION
 -------------------------------------
 
-1. ADD BEHAVIOR DETECTION
+Use OpenAI Python SDK.
 
-Instead of:
-"You spent ₹6840 on food"
+Requirements:
+- Read API key from environment variable:
+  OPENAI_API_KEY
+- Use a chat completion model
 
-Say:
-"You ordered food 12 times (~3 times/week). This is a recurring habit."
+Create function:
 
--------------------------------------
-
-2. ADD PATTERN DETECTION
-
-Detect:
-- Most frequent category
-- Highest avoidable spend
-- Repeated merchants
+def generate_insights(summary_json):
 
 -------------------------------------
-
-3. ADD FLEXIBLE vs FIXED SPEND
-
-Split into:
-- Fixed (rent, bills, salary-related)
-- Flexible (food, shopping, lifestyle)
-
-Insight example:
-"₹18,000 of your spending is flexible — this is where you can actually save."
-
+STEP 3: PROMPT DESIGN (STRICT)
 -------------------------------------
 
-4. ADD ONE STRONG PRIMARY INSIGHT
+Use EXACT prompt:
 
-Pick the MOST important issue:
-- highest avoidable category
-- or strongest habit
+"""
+You are a brutally honest personal finance coach.
 
-Make it sharp and slightly uncomfortable.
+Your job is to analyze a user's spending and point out what actually matters.
 
--------------------------------------
+RULES:
+- Do NOT summarize data
+- Do NOT repeat obvious things
+- Focus on habits and patterns
+- Use numbers and frequency
+- Highlight hidden spending behaviors
+- Be direct and human
+- Avoid corporate tone
 
-5. REMOVE TEMPLATE LANGUAGE
-
-Remove phrases like:
-"It matters because"
-
-Use:
-"This stands out because"
-
--------------------------------------
-
-6. LIMIT OUTPUT
-
-Return only:
-- 1 primary insight
-- 1–2 supporting insights
-
--------------------------------------
-
-OUTPUT FORMAT
--------------------------------------
-
-Plain text, human tone, no bullet overload.
+GOAL:
+User should feel: "I didn't realize this… I need to fix it"
 
 -------------------------------------
 
-IMPORTANT
--------------------------------------
-
-Do NOT change UI.
-Do NOT add features.
-ONLY improve logic of insights.
+User data:
+{summary_json}
 
 -------------------------------------
+
+OUTPUT FORMAT:
+
+1. One primary insight (most important behavior)
+2. One supporting insight
+3. One clear action
+
+Keep it concise.
+"""
+
+-------------------------------------
+STEP 4: SAFETY (CRITICAL)
+-------------------------------------
+
+- DO NOT send raw transactions to LLM
+- ONLY send aggregated summary_json
+- DO NOT log sensitive financial data
+
+-------------------------------------
+STEP 5: STREAMLIT INTEGRATION
+-------------------------------------
+
+- Call generate_insights(summary_json)
+- Display output in UI under "Top Insights"
+- Show as clean text (not bullet overload)
+
+-------------------------------------
+STEP 6: DEPENDENCIES
+-------------------------------------
+
+Update requirements.txt:
+- openai
+- streamlit
+- pandas
+
+-------------------------------------
+STEP 7: ERROR HANDLING
+-------------------------------------
+
+- If API fails:
+  show fallback message:
+  "Insights unavailable right now"
+
+-------------------------------------
+
+OUTPUT REQUIRED:
+- Updated Python code
+- Clear integration points
+- Minimal changes to existing structure

@@ -2,3 +2,4 @@ __pycache__/
 *.py[cod]
 *.log
 .streamlit/secrets.toml
+gpt-chat
