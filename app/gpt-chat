@@ -1,0 +1,104 @@
+You are improving an existing Streamlit finance app.
+
+The app is functional and UI is acceptable.
+The main problem is that the insights are still weak, generic, and not genuinely useful.
+
+Your task is to ONLY improve the insight generation logic.
+
+-------------------------------------
+GOAL
+-------------------------------------
+
+Make insights:
+- Behavioral (detect habits)
+- Specific (numbers + frequency)
+- Actionable (what user should do)
+- Minimal (max 2–3 insights)
+
+-------------------------------------
+CURRENT PROBLEM
+-------------------------------------
+
+Insights currently:
+- Sound AI-generated
+- Too generic
+- Not surprising
+- Not decision-oriented
+
+-------------------------------------
+REQUIRED IMPROVEMENTS
+-------------------------------------
+
+1. ADD BEHAVIOR DETECTION
+
+Instead of:
+"You spent ₹6840 on food"
+
+Say:
+"You ordered food 12 times (~3 times/week). This is a recurring habit."
+
+-------------------------------------
+
+2. ADD PATTERN DETECTION
+
+Detect:
+- Most frequent category
+- Highest avoidable spend
+- Repeated merchants
+
+-------------------------------------
+
+3. ADD FLEXIBLE vs FIXED SPEND
+
+Split into:
+- Fixed (rent, bills, salary-related)
+- Flexible (food, shopping, lifestyle)
+
+Insight example:
+"₹18,000 of your spending is flexible — this is where you can actually save."
+
+-------------------------------------
+
+4. ADD ONE STRONG PRIMARY INSIGHT
+
+Pick the MOST important issue:
+- highest avoidable category
+- or strongest habit
+
+Make it sharp and slightly uncomfortable.
+
+-------------------------------------
+
+5. REMOVE TEMPLATE LANGUAGE
+
+Remove phrases like:
+"It matters because"
+
+Use:
+"This stands out because"
+
+-------------------------------------
+
+6. LIMIT OUTPUT
+
+Return only:
+- 1 primary insight
+- 1–2 supporting insights
+
+-------------------------------------
+
+OUTPUT FORMAT
+-------------------------------------
+
+Plain text, human tone, no bullet overload.
+
+-------------------------------------
+
+IMPORTANT
+-------------------------------------
+
+Do NOT change UI.
+Do NOT add features.
+ONLY improve logic of insights.
+
+-------------------------------------
